@@ -19,7 +19,14 @@ For the next prioritized implementation queue, see
 - [x] HARD-004: Enforce rooted publication and bounded input accounting.
 - [x] HARD-005: Protect report display text and preserve SARIF artifact identity.
 
+- [x] PERF-006: Cache security finding sort keys while preserving numeric line order and stable ties.
+
 ## Work Log
+
+### 2026-12-09 — PERF-006
+
+- Cache normalized comparator fields once per finding in `lib/sorting.kujo`.
+- Verify ordering with ARC-007 and the fast aggregate suite. See the [finding sort benchmark](audits/finding-order-performance-2026-12-09.md).
 
 ### 2026-11-26 — HARD-004 / HARD-005
 

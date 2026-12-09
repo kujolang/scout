@@ -35,8 +35,18 @@ func sort_security_findings(items) {
         return items
     }
 
-    values := items
+    values := range(0, len(items))
     merged := range(0, len(items))
+    keys := range(0, len(items))
+    for index in values {
+        item := items[index]
+        keys[index] := [
+            security_severity_rank(to_string(item["severity"])),
+            to_string(item["file"]),
+            to_int(item["line"]),
+            to_string(item["label"])
+        ]
+    }
     width := 1
     while width < len(values) {
         start := 0
@@ -50,7 +60,7 @@ func sort_security_findings(items) {
             while left < middle || right < end {
                 take_left := right >= end
                 if left < middle && right < end {
-                    take_left := !security_finding_after(values[left], values[right])
+                    take_left := !security_key_after(keys[values[left]], keys[values[right]])
                 }
                 if take_left {
                     merged[index] := values[left]
@@ -69,7 +79,11 @@ func sort_security_findings(items) {
         previous := []
         width := width * 2
     }
-    return values
+    ordered := range(0, len(items))
+    for index in range(0, len(values)) {
+        ordered[index] := items[values[index]]
+    }
+    return ordered
 }
 
 func dependency_sort_key(dep) {
@@ -93,26 +107,17 @@ func security_severity_rank(severity) {
     return "3"
 }
 
-func security_finding_after(left, right) {
-    left_rank := security_severity_rank(to_string(left["severity"]))
-    right_rank := security_severity_rank(to_string(right["severity"]))
-    if left_rank != right_rank {
-        return left_rank > right_rank
+func security_key_after(left, right) {
+    if left[0] != right[0] {
+        return left[0] > right[0]
     }
-
-    left_file := to_string(left["file"])
-    right_file := to_string(right["file"])
-    if left_file != right_file {
-        return left_file > right_file
+    if left[1] != right[1] {
+        return left[1] > right[1]
     }
-
-    left_line := to_int(left["line"])
-    right_line := to_int(right["line"])
-    if left_line != right_line {
-        return left_line > right_line
+    if left[2] != right[2] {
+        return left[2] > right[2]
     }
-
-    return to_string(left["label"]) > to_string(right["label"])
+    return left[3] > right[3]
 }
 
 func sort_strings_asc(items) {
