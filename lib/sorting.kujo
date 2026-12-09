@@ -41,8 +41,9 @@ func sort_security_findings(items) {
     while width < len(values) {
         start := 0
         while start < len(values) {
-            middle := min(start + width, len(values))
-            end := min(start + width + width, len(values))
+            # Some Kujo releases return floats from min even for integer inputs.
+            middle := to_int(min(start + width, len(values)))
+            end := to_int(min(start + width + width, len(values)))
             left := start
             right := middle
             index := start

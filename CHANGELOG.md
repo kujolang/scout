@@ -13,6 +13,7 @@ _None yet._
 - Enumerate directory entries in sorted pages and count actual prefix bytes against scan ceilings.
 
 ### Fixed
+- Keep report sort indices integral on newer Kujo releases so scans with multiple findings complete.
 - Confine report and baseline writes, validate baseline shape, and enforce byte limits before decoding metadata.
 - Keep credential values out of security excerpts, encode Markdown display values, and emit escaped SARIF artifact URIs.
 
