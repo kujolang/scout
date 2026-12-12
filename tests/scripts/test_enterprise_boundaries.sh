@@ -20,6 +20,21 @@ target = root / "target"
 (root / "outside" / "empty-ignore").write_text("", encoding="utf-8")
 PY
 
+mkdir -p "$case_root/config-cwd"
+python3 - "$case_root/config-cwd/config.json" <<'PYCONFIG'
+from pathlib import Path
+import sys
+Path(sys.argv[1]).write_bytes(b'{}' + b' ' * (1048576 - 2))
+PYCONFIG
+(cd "$case_root/config-cwd" && "$KUJO_BIN" run "$REPO_ROOT/scout.kujo" -- "$case_root/target" -o "$case_root/config-results" >/dev/null)
+printf ' ' >> "$case_root/config-cwd/config.json"
+if (cd "$case_root/config-cwd" && "$KUJO_BIN" run "$REPO_ROOT/scout.kujo" -- "$case_root/target" -o "$case_root/oversized-config-results") >"$case_root/oversized-config.log" 2>&1; then
+  echo "Oversized Scout config unexpectedly passed"
+  exit 1
+fi
+grep -q 'invalid config.json' "$case_root/oversized-config.log"
+test ! -e "$case_root/oversized-config-results"
+
 "$KUJO_BIN" run "$REPO_ROOT/scout.kujo" -- "$case_root/target" -o "$case_root/results" -d 3 --strict >/dev/null
 report_dir="$(find "$case_root/results" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 python3 - "$report_dir" <<'PY'

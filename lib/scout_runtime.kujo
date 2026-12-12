@@ -390,7 +390,10 @@ ARGS := args()
 
 if file_exists(CONFIG_PATH) {
     try {
-        config_doc := parse_json(read_file(CONFIG_PATH))
+        # Resolve the selected config once so existing aliases still work.
+        config_absolute := path_absolute(CONFIG_PATH)
+        config_text := read_file_beneath(dirname(config_absolute), basename(config_absolute), 1048576)
+        config_doc := parse_json(config_text)
 
         if has_key(config_doc, "scan") && type(config_doc["scan"]) == "dict" {
             scan_doc := config_doc["scan"]

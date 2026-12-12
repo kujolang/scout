@@ -207,7 +207,7 @@ When `--quick` (or `--output-profile minimal`) is used, Scout writes a smaller a
 
 ## Config Semantics
 
-Scout reads defaults from `config.json` and resolves runtime behavior with this precedence:
+Scout reads defaults from a regular `config.json` of up to 1 MiB and resolves runtime behavior with this precedence:
 
 `CLI flags > config.json values > built-in hard defaults`
 
