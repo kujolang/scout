@@ -1,6 +1,6 @@
 # Scout
 
-[![Version](https://img.shields.io/badge/version-1.1.0-black)](https://github.com/kujolang/scout/releases/tag/v1.1.0)
+[![Version](https://img.shields.io/badge/version-1.1.1-black)](https://github.com/kujolang/scout/releases/tag/v1.1.1)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
@@ -368,7 +368,7 @@ When adding new analyzers or outputs, also add:
 - `python3` with `jsonschema` installed for schema contract validation
 
 Scout regression scripts auto-resolve a compatible Kujo binary and will prefer `KUJO_BIN` when set.
-CI downloads the official Kujo `1.5.0` Linux and Windows x64 archives and
+CI downloads the official Kujo `1.5.0` and `1.11.0` Linux and Windows x64 archives and
 verifies their pinned SHA-256 digests before running Scout checks.
 
 Run these once before local test loops:

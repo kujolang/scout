@@ -6,8 +6,10 @@ This project follows a lightweight variation of Keep a Changelog and semantic ve
 
 ## [Unreleased]
 
-### Added
-_None yet._
+## [1.1.1] - 2026-12-22
+
+- Verify the Linux and Windows workflows on Kujo 1.11.0 and retain the Kujo 1.5.0 minimum.
+- Bound configuration reads and reuse normalized report sort keys.
 
 ### Changed
 - Enumerate directory entries in sorted pages and count actual prefix bytes against scan ceilings.

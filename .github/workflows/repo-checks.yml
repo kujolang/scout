@@ -17,8 +17,17 @@ env:
 jobs:
   repo-checks:
     runs-on: ubuntu-24.04
-
+    strategy:
+      fail-fast: false
+      matrix:
+        kujo: ["1.5.0", "1.11.0"]
     steps:
+      - name: Select Kujo 1.11.0 archive and checksum
+        if: matrix.kujo == '1.11.0'
+        shell: bash
+        run: |
+          echo "KUJO_VERSION=1.11.0" >> "$GITHUB_ENV"
+          echo "KUJO_LINUX_X64_SHA256=f9d517b45cfcfb97248002f9564f69300898079f5d79149c9dd31d06827dd3d4" >> "$GITHUB_ENV"
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,8 +108,18 @@ jobs:
   windows-release-smoke:
     runs-on: windows-latest
     timeout-minutes: 10
-
+    strategy:
+      fail-fast: false
+      matrix:
+        kujo: ["1.5.0", "1.11.0"]
     steps:
+      - name: Select Kujo 1.11.0 archive and checksum
+        if: matrix.kujo == '1.11.0'
+        shell: bash
+        run: |
+          echo "KUJO_VERSION=1.11.0" >> "$GITHUB_ENV"
+          echo "KUJO_WINDOWS_X64_SHA256=01ccf07d8a21c4662134767e413f27ce4844a2fb0fdb6b4d6a1008b56da7b96a" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

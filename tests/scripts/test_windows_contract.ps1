@@ -25,7 +25,8 @@ if (Test-Path $OutputRoot) { Remove-Item -Recurse -Force $OutputRoot }
 New-Item -ItemType Directory -Path $OutputRoot | Out-Null
 
 $version = (& $KujoBin --version).Trim()
-if ($version -ne "kujo 1.5.0") { throw "Unexpected Kujo version: $version" }
+$expected = if ($env:KUJO_VERSION) { $env:KUJO_VERSION } else { "1.5.0" }
+if ($version -ne "kujo $expected") { throw "Unexpected Kujo version: $version" }
 
 $artifactRoot = Join-Path $OutputRoot "artifacts"
 Invoke-Scout @((Join-Path $RepoRoot "tests/fixtures/arc001"), "-o", $artifactRoot, "-d", "2", "--strict", "--security-export", "sarif", "--kennel-index", "--kennel-metadata")
