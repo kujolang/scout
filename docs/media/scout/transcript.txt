@@ -1,0 +1,15 @@
+Seven hundred and eighty code files. Which two should you open first?
+
+Scout maps your codebase in one local run.
+
+We mapped Kujo’s source and tests. Here’s the task.
+
+Find out how the parser handles operator precedence.
+
+Search the file tree for parser. There’s the implementation.
+
+And here’s the test for precedence.
+
+Give your agent the overview and those two paths.
+
+Scout. Built with Kujo.

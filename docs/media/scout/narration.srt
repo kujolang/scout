@@ -1,0 +1,36 @@
+1
+00:00:00,080 --> 00:00:04,710
+Seven hundred and eighty code files.
+Which two should you open first?
+
+2
+00:00:04,890 --> 00:00:08,440
+Scout maps your codebase in one local run.
+
+3
+00:00:08,640 --> 00:00:12,550
+We mapped Kujo’s source and tests.
+Here’s the task.
+
+4
+00:00:12,710 --> 00:00:16,320
+Find out how the parser
+handles operator precedence.
+
+5
+00:00:16,550 --> 00:00:20,830
+Search the file tree for parser.
+There’s the implementation.
+
+6
+00:00:21,000 --> 00:00:24,200
+And here’s the test for precedence.
+
+7
+00:00:24,360 --> 00:00:28,820
+Give your agent the overview
+and those two paths.
+
+8
+00:00:29,180 --> 00:00:31,870
+Scout. Built with Kujo.

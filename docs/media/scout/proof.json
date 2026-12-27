@@ -1,0 +1,39 @@
+{
+  "version": "1.1.1",
+  "total_files": 780,
+  "total_lines": 269952,
+  "languages": {
+    "C": 3,
+    "Go": 1,
+    "HTML": 2,
+    "Haskell": 1,
+    "JSON": 30,
+    "JavaScript": 2,
+    "Kujo": 220,
+    "Markdown": 5,
+    "PHP": 1,
+    "Python": 1,
+    "Ruby": 1,
+    "Rust": 505,
+    "Shell": 4,
+    "TOML": 2,
+    "TypeScript": 1,
+    "Zig": 1
+  },
+  "paths": [
+    "src/parser.rs",
+    "tests/parser_precedence.rs"
+  ],
+  "entries": [
+    "- [F] parser.rs (Rust, 97 KB)",
+    "- [F] parser_precedence.rs (Rust, 5 KB)"
+  ],
+  "parser": [
+    "\"+\" | \"-\" => 7,",
+    "\"*\" | \"/\" | \"%\" => 8,"
+  ],
+  "test": [
+    "let shape = parse_single_expr_shape(\"1 + 2 * 3\\n\");",
+    "assert_eq!(shape, \"(+ 1 (* 2 3))\");"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "model_id": "eleven_v4",
+  "voice_id": "eXpIbVcVbLo8ZJQDlDnl",
+  "settings": {
+    "stability": 0.5
+  },
+  "bed_db": 0,
+  "duck_db": 7,
+  "attack_ms": 180,
+  "release_ms": 350,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 4.71,
+      "text": "Seven hundred and eighty code files. Which two should you open first?"
+    },
+    {
+      "start": 4.89,
+      "end": 8.44,
+      "text": "Scout maps your codebase in one local run."
+    },
+    {
+      "start": 8.64,
+      "end": 12.55,
+      "text": "We mapped Kujo’s source and tests. Here’s the task."
+    },
+    {
+      "start": 12.71,
+      "end": 16.32,
+      "text": "Find out how the parser handles operator precedence."
+    },
+    {
+      "start": 16.55,
+      "end": 20.83,
+      "text": "Search the file tree for parser. There’s the implementation."
+    },
+    {
+      "start": 21,
+      "end": 24.2,
+      "text": "And here’s the test for precedence."
+    },
+    {
+      "start": 24.36,
+      "end": 28.82,
+      "text": "Give your agent the overview and those two paths."
+    },
+    {
+      "start": 29.18,
+      "end": 31.87,
+      "text": "Scout. Built with Kujo."
+    }
+  ]
+}
